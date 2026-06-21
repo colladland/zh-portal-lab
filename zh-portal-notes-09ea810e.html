@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>爱游戏 · 稳定入口与内容说明</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.7;
+            background-color: #f7f5f0;
+            color: #2c2c2c;
+        }
+
+        /* ---------- 深色头图 ---------- */
+        .hero {
+            background: linear-gradient(135deg, #1f2a3a 0%, #2e3e4e 100%);
+            color: #ede7d9;
+            padding: 5rem 2rem 4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: #b8926c;
+        }
+
+        .hero h1 {
+            font-size: 2.6rem;
+            font-weight: 350;
+            letter-spacing: 3px;
+            margin-bottom: 0.6rem;
+        }
+
+        .hero p.sub {
+            font-size: 1.1rem;
+            color: #bcb09b;
+            max-width: 560px;
+            margin: 0 auto;
+            font-weight: 300;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding-top: 0.8rem;
+            display: inline-block;
+        }
+
+        /* ---------- 正文浅色区 ---------- */
+        .container {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 3rem 2rem 4rem;
+        }
+
+        .article-title {
+            font-size: 1.95rem;
+            font-weight: 450;
+            letter-spacing: 0.5px;
+            color: #1f2a3a;
+            border-left: 5px solid #b8926c;
+            padding-left: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .lead {
+            font-size: 1.08rem;
+            background: #ece8de;
+            padding: 1.2rem 1.6rem;
+            border-radius: 0 12px 12px 0;
+            margin-bottom: 2rem;
+            color: #2f3b4a;
+            border-left: 4px solid #b8926c;
+        }
+
+        .content p {
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+            color: #3c3c3c;
+        }
+
+        .content p strong {
+            color: #1f2a3a;
+            font-weight: 550;
+        }
+
+        /* 强调色链接 */
+        a {
+            color: #9d6f4a;
+            text-decoration: none;
+            border-bottom: 1px dotted #c8a882;
+            transition: color 0.25s, border-color 0.25s;
+        }
+
+        a:hover {
+            color: #6f4f33;
+            border-bottom: 1px solid #6f4f33;
+        }
+
+        /* 引用 / 提示区块 */
+        .pull-quote {
+            background: #f0ede5;
+            border-left: 5px solid #b8926c;
+            padding: 1.3rem 1.8rem;
+            margin: 2rem 0;
+            border-radius: 0 12px 12px 0;
+            font-style: normal;
+            color: #2e3e4e;
+            font-size: 1.02rem;
+        }
+
+        .pull-quote::before {
+            content: "▌ ";
+            color: #b8926c;
+            font-weight: 600;
+        }
+
+        .faq-summary {
+            background: #fbfaf7;
+            border: 1px solid #ddd6c8;
+            border-radius: 16px;
+            padding: 1.6rem 2rem;
+            margin-top: 2.6rem;
+        }
+
+        .faq-summary h3 {
+            font-weight: 450;
+            font-size: 1.3rem;
+            color: #1f2a3a;
+            margin-bottom: 0.8rem;
+        }
+
+        .faq-summary ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .faq-summary li {
+            padding: 0.5rem 0;
+            border-bottom: 1px dashed #e0d9cd;
+        }
+
+        .faq-summary li:last-child {
+            border-bottom: none;
+        }
+
+        .faq-summary li span {
+            display: inline-block;
+            background: #d9d0be;
+            color: #1f2a3a;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 0 0.6rem;
+            border-radius: 20px;
+            margin-right: 0.8rem;
+        }
+
+        .visit-line {
+            text-align: center;
+            margin: 3rem 0 1rem;
+            padding: 1.8rem 1rem;
+            background: #f0ede5;
+            border-radius: 24px;
+            font-size: 1.1rem;
+            color: #1f2a3a;
+        }
+
+        .visit-line a {
+            border-bottom: 1px solid #b8926c;
+        }
+
+        .visit-line a:hover {
+            border-bottom: 1px solid #5a3f2a;
+        }
+
+        /* 响应式 */
+        @media (max-width: 600px) {
+            .hero { padding: 3rem 1.2rem 2.8rem; }
+            .hero h1 { font-size: 2rem; }
+            .container { padding: 2rem 1.2rem 3rem; }
+            .article-title { font-size: 1.5rem; padding-left: 0.8rem; }
+            .lead { padding: 1rem 1.2rem; font-size: 1rem; }
+            .faq-summary { padding: 1.2rem; }
+            .visit-line { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 深色头图 -->
+    <header class="hero">
+        <h1>爱游戏 · 稳定入口</h1>
+        <p class="sub">内容聚合 · 信息桥梁 · 持续可用</p>
+    </header>
+
+    <!-- 浅色正文区 -->
+    <div class="container">
+
+        <div class="article-title">关于爱游戏：定位与访问说明</div>
+
+        <div class="lead">
+            这是一份关于「爱游戏」平台的介绍页，重点说明其作为稳定入口的价值、内容组织方式以及访问时的基本提示。适合希望快速了解站点概要的新读者。
+        </div>
+
+        <div class="content">
+            <p><strong>稳定入口的核心意义</strong> —— 网络环境中，一个可靠、指向明确的地址往往是信息获取的基础。<a href="https://zh-portal-aiyouxi.com.cn">爱游戏</a> 页面在长期运营中保持了固定的域名与结构，使用者无需频繁更新书签或通过间接搜索抵达。这种稳定性降低了信息查找的摩擦，尤其适合需要反复回访的阅读场景。</p>
+
+            <p><strong>页面说明与内容组织</strong> —— 该站点围绕游戏及相关主题搭建，内容以文章、资料与导航模块为主，不依赖第三方跳转或临时链接。每个栏目均经过基础分类，读者可以按兴趣直接选取章节。首页同时承担了“枢纽”作用，聚合了多个子方向的入口，方便快速定位。</p>
+
+            <p>从实际使用反馈来看，清晰的结构能减少不必要的点击路径。<strong>爱游戏</strong> 在信息呈现上偏向克制的列表式与卡片式布局，重点突出标题与摘要，让浏览者可以在短时间内判断是否深入阅读。这种设计也降低了页面加载的复杂度，提升了在低带宽环境下的可用性。</p>
+        </div>
+
+        <!-- 引用提示 -->
+        <div class="pull-quote">
+            一个稳定的入口，本身就是对读者时间的尊重。不需要每次重新查找，不需要反复验证网址——打开即用，就是最朴素的可靠。
+        </div>
+
+        <div class="content">
+            <p><strong>场景举例</strong>：当你需要回顾某篇专题分析，或向朋友推荐某篇游戏笔记时，直接给出 <a href="https://zh-portal-aiyouxi.com.cn">爱游戏</a> 的地址即可。对方看到的是与你自己完全一致的界面与内容，没有地域限流或镜像差异。这种一致性对于内容传播而言，是相当加分的体验。</p>
+
+            <p>另外，该站对移动端访问也做了基础适配。在手机浏览器中，排版会自动调整为单栏，字号与间距保持可读性。遇到加载缓慢的情况，可尝试刷新或切换网络环境，多数时候能恢复正常。</p>
+
+            <p><strong>关于内容持续性的说明</strong> —— 作为长期维护的站点，爱游戏的内容更新并不追求日更的密度，而是注重每篇文章的完整度与可引用性。读者如果对某个话题感兴趣，可以放心地将链接收藏或分享。</p>
+        </div>
+
+        <!-- FAQ 摘要（自然过渡） -->
+        <div class="faq-summary">
+            <h3>常见疑问摘要</h3>
+            <ul>
+                <li><span>Q</span> 页面打不开或显示异常怎么办？ → 检查本地网络，尝试刷新或更换 DNS；部分校园网/公司网络可能有限制。</li>
+                <li><span>Q</span> 爱游戏有.app或其它后缀吗？ → 当前稳定入口仅为 <a href="https://zh-portal-aiyouxi.com.cn">爱游戏</a> 所对应的域名，请认准该地址。</li>
+                <li><span>Q</span> 是否支持 RSS 订阅？ → 站点目前未提供通用 RSS，但首页列表清晰，可手动关注更新。</li>
+                <li><span>Q</span> 内容是否会删除？ → 历史文章多数保留，部分过时信息会标注“归档”以作区分。</li>
+            </ul>
+        </div>
+
+        <!-- 访问句（自然嵌入链接） -->
+        <div class="visit-line">
+            如需直接访问，推荐将 <a href="https://zh-portal-aiyouxi.com.cn">爱游戏</a> 添加至浏览器书签，以便快速抵达。
+        </div>
+
+    </div>
+
+</body>
+</html>

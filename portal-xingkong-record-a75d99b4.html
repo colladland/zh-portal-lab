@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>星空体育 · 再次相遇</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', sans-serif;
+            background: linear-gradient(145deg, #fce9d7 0%, #fadbc1 30%, #f7cfac 70%, #f2bf92 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1.25rem;
+            line-height: 1.7;
+            color: #3b2f2a;
+        }
+
+        .card-wrap {
+            max-width: 980px;
+            width: 100%;
+            background: rgba(255, 245, 235, 0.75);
+            backdrop-filter: blur(2px);
+            border-radius: 52px 24px 52px 24px;
+            padding: 2.5rem 2rem;
+            box-shadow: 0 18px 36px -12px rgba(140, 80, 40, 0.28);
+            transition: box-shadow 0.2s ease;
+        }
+
+        .hero-card {
+            background: #fffbf7;
+            border-radius: 40px 20px 40px 20px;
+            padding: 2.4rem 2.2rem 2rem;
+            box-shadow: 0 8px 20px rgba(150, 85, 35, 0.06), 0 2px 4px rgba(255, 245, 230, 0.6);
+            margin-bottom: 2rem;
+            transition: transform 0.15s;
+        }
+
+        .hero-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .hero-icon {
+            display: inline-flex;
+            background: #f6ded0;
+            padding: 0.5rem 1.2rem 0.5rem 1rem;
+            border-radius: 60px;
+            font-size: 0.9rem;
+            color: #6d4c3b;
+            letter-spacing: 0.3px;
+            margin-bottom: 1.2rem;
+            border: 1px solid #e8d2c0;
+        }
+
+        h1 {
+            font-size: 2.1rem;
+            font-weight: 560;
+            letter-spacing: -0.02em;
+            color: #50372a;
+            margin-bottom: 0.7rem;
+            line-height: 1.2;
+        }
+
+        .sub-head {
+            font-size: 1rem;
+            color: #745e4f;
+            border-left: 4px solid #d9b69b;
+            padding-left: 1rem;
+            margin: 0.2rem 0 1.2rem 0;
+            font-style: normal;
+        }
+
+        .highlight-link {
+            color: #9f6a49;
+            font-weight: 520;
+            text-decoration: none;
+            border-bottom: 2px solid #e8cbb8;
+            padding-bottom: 2px;
+            transition: border-color 0.2s, color 0.2s;
+            border-radius: 0 0 4px 4px;
+            background: transparent;
+        }
+
+        .highlight-link:hover {
+            border-bottom-color: #b78b6e;
+            color: #794f34;
+        }
+
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.6rem;
+            margin: 2rem 0 2.2rem;
+        }
+
+        .info-card {
+            background: #fff8f2;
+            border-radius: 28px 12px 28px 12px;
+            padding: 1.5rem 1.4rem 1.6rem;
+            box-shadow: 0 4px 10px rgba(100, 60, 30, 0.04);
+            border: 1px solid #f2e1d2;
+            transition: all 0.18s;
+        }
+
+        .info-card:hover {
+            background: #fffbf5;
+            border-color: #e0c7b2;
+            box-shadow: 0 8px 14px -6px rgba(120, 70, 35, 0.08);
+            transform: scale(1.01);
+        }
+
+        .info-card h3 {
+            font-size: 1.2rem;
+            font-weight: 520;
+            color: #5f4232;
+            margin-bottom: 0.6rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .info-card p {
+            font-size: 0.95rem;
+            color: #594438;
+            margin: 0;
+        }
+
+        .info-card .soft-badge {
+            display: inline-block;
+            background: #ebdacd;
+            padding: 0.1rem 0.8rem;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            color: #584233;
+            margin-top: 0.5rem;
+            letter-spacing: 0.3px;
+        }
+
+        .inline-cta {
+            background: #fffaf3;
+            border-radius: 60px;
+            padding: 0.8rem 1.6rem;
+            margin: 1.2rem 0 0.6rem;
+            display: inline-block;
+            border: 1px solid #e6d1be;
+            font-size: 0.98rem;
+            box-shadow: 0 2px 6px rgba(150, 90, 45, 0.03);
+        }
+
+        .faq-summary {
+            background: #fffcf7;
+            border-radius: 24px;
+            padding: 1.5rem 1.8rem;
+            margin: 1.2rem 0 0.6rem;
+            border-left: 4px solid #dbbca3;
+        }
+
+        .faq-summary dt {
+            font-weight: 550;
+            color: #4c382b;
+            margin-bottom: 0.2rem;
+        }
+
+        .faq-summary dd {
+            margin: 0 0 1rem 0;
+            font-size: 0.93rem;
+            color: #5f4b3c;
+        }
+
+        .footnote {
+            font-size: 0.9rem;
+            color: #7a6557;
+            border-top: 1px solid #e7d6c7;
+            padding-top: 1.2rem;
+            margin-top: 0.8rem;
+            text-align: center;
+        }
+
+        .footnote a {
+            color: #7f5d46;
+            text-decoration: none;
+            border-bottom: 1px dotted #cfb6a2;
+        }
+
+        @media (max-width: 640px) {
+            .card-wrap {
+                padding: 1.5rem 1rem;
+                border-radius: 36px 16px 36px 16px;
+            }
+            .hero-card {
+                padding: 1.6rem 1.2rem;
+            }
+            h1 {
+                font-size: 1.7rem;
+            }
+            .grid-cards {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            .faq-summary {
+                padding: 1rem;
+            }
+            .inline-cta {
+                padding: 0.6rem 1rem;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card-wrap">
+    <div class="hero-card">
+        <div class="hero-icon">✦ 久别重逢 · 收藏此刻</div>
+        <h1>再次来到<br>星空体育</h1>
+        <div class="sub-head">一份温和的备忘 —— 如果你曾到访，或只是初次听闻。</div>
+        <p style="margin-bottom: 0.6rem;">
+            有些地方，值得在书签里留一个位置。<a href="https://portal-xingkong.com" class="highlight-link">星空体育</a> 
+            就是这样一个安静的角落。没有刻意的提醒，也没有喧嚣的通知；它一直在那里，保持着自己的节奏。
+            无论是想找回上次浏览的内容，还是单纯想熟悉一下这里的氛围，随时打开收藏夹就好。
+        </p>
+        <p style="color: #6b5546; font-size: 0.95rem;">
+            <span style="background: #f3e3d6; padding: 0.2rem 0.8rem; border-radius: 30px;">⭐ 你已收藏 · 常回来看看</span>
+        </p>
+    </div>
+
+    <div class="grid-cards">
+        <div class="info-card">
+            <h3>📋 信息速览</h3>
+            <p>赛事动态、运动文化、社区闲谈 —— 内容以卡片形式呈现，便于浏览与回顾。不追求刷屏，只在意可读性。</p>
+            <span class="soft-badge">每日更新 · 克制推送</span>
+        </div>
+        <div class="info-card">
+            <h3>🧑‍🤝‍🧑 适合这样的人群</h3>
+            <p>喜欢体育但不想被算法裹挟的人；偶尔想看看新鲜观点的人；以及那些只是想安静读点东西、不想被各种弹窗打扰的访客。</p>
+            <span class="soft-badge">无强制注册 · 自由翻阅</span>
+        </div>
+        <div class="info-card">
+            <h3>🔖 持续关注的理由</h3>
+            <p>内容会缓慢生长，不依赖热点。如果你上次离开时觉得有些内容不错，那下次再来，或许会有新的触动。</p>
+            <span class="soft-badge">保持熟悉 · 偶尔惊喜</span>
+        </div>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.8rem; margin: 1rem 0 1.2rem;">
+        <div class="inline-cta">
+            🔗 直接前往 <a href="https://portal-xingkong.com" style="text-decoration: none; color: #8f6247; font-weight: 520; border-bottom: 1px solid #dbbcac;">星空体育</a> · 无需登录
+        </div>
+        <div style="font-size: 0.9rem; color: #6b5545; background: #f3e4d6; padding: 0.4rem 1rem; border-radius: 50px;">
+            ⏳ 上次访问 · 记得收藏本站
+        </div>
+    </div>
+
+    <div class="faq-summary">
+        <dl>
+            <dt>❓ 为什么推荐收藏这个页面？</dt>
+            <dd>因为下一次再来时，你可能已经忘了具体链接。把 <a href="https://portal-xingkong.com" style="color: #7d5b44; text-decoration: underline 1px dashed #c9ae96;">星空体育</a> 放进书签，比搜索引擎更直接，也比记忆更可靠。</dd>
+            <dt>❓ 这里的内容会变吗？</dt>
+            <dd>会，但变化是温和的。没有突然的改版，也没有频繁的通知。保持关注，你会发现一些细微的调整和新的卡片。</dd>
+            <dt>❓ 我能贡献什么吗？</dt>
+            <dd>目前主要以阅读和浏览为主。如果你觉得某些内容值得分享，复制链接就好。安静的使用就是最好的支持。</dd>
+        </dl>
+    </div>
+
+    <div class="footnote">
+        <span>✦ 再次光临 · 轻车熟路</span> <span style="margin: 0 0.6rem;">·</span> 
+        <a href="https://portal-xingkong.com">星空体育</a> 
+        <span style="margin: 0 0.6rem;">·</span> 保持你的节奏，无需刻意追赶。
+    </div>
+</div>
+
+</body>
+</html>
